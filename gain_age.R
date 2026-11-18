@@ -11,9 +11,6 @@
 #                  several; they are all reported.
 #   largest gain   the gain covering the most present tips. The age of a tip is its depth minus
 #                  the depth of that gain, so tips outside it get NA.
-#   stem variants  the same ages plus the branch leading INTO the node, i.e. the oldest the trait
-#                  could be if it appeared right after the parent node.
-#
 # Usage:
 #   Rscript gain_age.R --tree TREE.nwk --marginal MARGINAL.tab --tips TIPS.csv --out DIR
 #
@@ -42,7 +39,7 @@ get <- function(flag, default = NULL) {
     args[i + 1]
 }
 if (length(args) == 0 || "--help" %in% args || "-h" %in% args) {
-    cat(paste(readLines(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)))[2:34],
+    cat(paste(readLines(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)))[2:31],
               collapse = "\n"), "\n")
     quit(status = 0)
 }
@@ -109,10 +106,8 @@ write.table(data.frame(
 write.table(data.frame(
     tip = tree$tip.label[present_tips],
     age_MRCA = round(depth[present_tips] - depth[mrca], 6),
-    age_MRCA_stem = round(depth[present_tips] - depth[mrca] + stem_length(mrca), 6),
     in_largest_gain = in_big,
-    age_largest_gain = ifelse(in_big, round(depth[present_tips] - depth[big], 6), NA),
-    age_largest_gain_stem = ifelse(in_big, round(depth[present_tips] - depth[big] + stem_length(big), 6), NA)),
+    age_largest_gain = ifelse(in_big, round(depth[present_tips] - depth[big], 6), NA)),
     file.path(OUT, "tip_ages.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
 
 cat(sprintf("%d tips with state '%s'; %d gain(s); largest %s (P=%.4f) covering %d tips -> %s\n",

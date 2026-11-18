@@ -16,7 +16,6 @@ it is specific to that: any binary character PastML can reconstruct works.
 | **present** | a node carries the trait when `P(state) >= --threshold` (default 0.5). Tips are **not** inferred: they keep their observed state. |
 | **gain** | a present node whose parent is absent, or a present root. A tree can have several; all are reported. |
 | **largest gain** | the gain covering the most present tips. A tip's age is its depth minus the depth of that gain, so tips outside it get `NA`. |
-| **stem variants** | the same ages plus the branch leading *into* the node — the oldest the trait could be if it appeared right after the parent node. |
 
 Ages are in the branch-length units of the tree you give it. For a protein tree that is
 substitutions per site, not time: nothing here calibrates a clock.
@@ -48,7 +47,7 @@ Rscript gain_age.R --tree TREE.nwk --marginal MARGINAL.tab --tips TIPS.csv --out
 ### Output
 
 `tip_ages.tsv` — one row per tip carrying the trait:
-`tip, age_MRCA, age_MRCA_stem, in_largest_gain, age_largest_gain, age_largest_gain_stem`
+`tip, age_MRCA, in_largest_gain, age_largest_gain`
 
 `gains.tsv` — one row per gain:
 `node, P, tips_present, tips_in_clade, stem_length, is_largest`
