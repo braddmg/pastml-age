@@ -92,3 +92,7 @@ there so that this is visible rather than hidden behind a single age.
   "absent". Look at `gains.tsv` before trusting a single age.
 - The MRCA ages ignore gains entirely: they measure depth below the common ancestor of every tip
   carrying the trait, whether or not the trait was inferred present there.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
