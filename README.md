@@ -6,8 +6,6 @@ Given a phylogeny and the marginal probabilities PastML inferred for a binary ch
 finds where the trait was **gained** and measures, for every tip that carries it, how far it sits
 below that gain — in the branch-length units of the tree.
 
-It was written for secondary bacterial replicons ("has community X" / "does not"), but nothing in
-it is specific to that: any binary character PastML can reconstruct works.
 
 ## What it computes
 
